@@ -19,6 +19,7 @@ bin_encode_polinom = bin_encode_polinom + gf2_divide(bin_encode_polinom, bin_gen
 
 # stage 2 - set error & decode & count
 corrected_errors = [0]*n
+found_errors = [0]*n
 number_of_errors = [0]*n
 for i in range(1, 2**n):
     bin_wrong_polinom = bin_encode_polinom ^ i
@@ -31,8 +32,9 @@ for i in range(1, 2**n):
         bin_corct_polinom = bin_wrong_polinom
     else:
         bin_corct_polinom = bin_wrong_polinom ^ syndrome_to_error[syndrome]
+        found_errors[error_class_ind] += 1
 
     if (bin_encode_polinom == bin_corct_polinom):
         corrected_errors[error_class_ind] += 1
 
-draw_table_corrected(n, number_of_errors, corrected_errors)
+draw_table_corrected(n, number_of_errors, found_errors, corrected_errors)
